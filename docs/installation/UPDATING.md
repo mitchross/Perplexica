@@ -1,40 +1,81 @@
-# Update Perplexica to the latest version
+# Update Vane to the latest version
 
-To update Perplexica to the latest version, follow these steps:
+To update Vane to the latest version, follow these steps:
 
-## For Docker users
+## For Docker users (Using pre-built images)
 
-1. Clone the latest version of Perplexica from GitHub:
+Simply pull the latest image and restart your container:
 
-   ```bash
-      git clone https://github.com/ItzCrazyKns/Perplexica.git
-   ```
+```bash
+docker pull itzcrazykns1337/vane:latest
+docker stop vane
+docker rm vane
+docker run -d -p 3000:3000 -v vane-data:/home/vane/data --name vane itzcrazykns1337/vane:latest
+```
 
-2. Navigate to the Project Directory.
+For slim version:
 
-3. Pull latest images from registry.
+```bash
+docker pull itzcrazykns1337/vane:slim-latest
+docker stop vane
+docker rm vane
+docker run -d -p 3000:3000 -e SEARXNG_API_URL=http://your-searxng-url:8080 -v vane-data:/home/vane/data --name vane itzcrazykns1337/vane:slim-latest
+```
 
-   ```bash
-   docker compose pull
-   ```
+Once updated, go to http://localhost:3000 and verify the latest changes. Your settings are preserved automatically.
 
-4. Update and Recreate containers.
+## For Docker users (Building from source)
 
-   ```bash
-   docker compose up -d
-   ```
-
-5. Once the command completes running go to http://localhost:3000 and verify the latest changes.
-
-## For non Docker users
-
-1. Clone the latest version of Perplexica from GitHub:
+1. Navigate to your Vane directory and pull the latest changes:
 
    ```bash
-      git clone https://github.com/ItzCrazyKns/Perplexica.git
+   cd Vane
+   git pull origin master
    ```
 
-2. Navigate to the Project Directory
-3. Execute `npm i` in both the `ui` folder and the root directory.
-4. Once packages are updated, execute `npm run build` in both the `ui` folder and the root directory.
-5. Finally, start both the frontend and the backend by running `npm run start` in both the `ui` folder and the root directory.
+2. Rebuild the Docker image:
+
+   ```bash
+   docker build -t vane .
+   ```
+
+3. Stop and remove the old container, then start the new one:
+
+   ```bash
+   docker stop vane
+   docker rm vane
+   docker run -p 3000:3000 -p 8080:8080 --name vane vane
+   ```
+
+4. Once the command completes, go to http://localhost:3000 and verify the latest changes.
+
+## For non-Docker users
+
+1. Navigate to your Vane directory and pull the latest changes:
+
+   ```bash
+   cd Vane
+   git pull origin master
+   ```
+
+2. Install any new dependencies:
+
+   ```bash
+   npm i
+   ```
+
+3. Rebuild the application:
+
+   ```bash
+   npm run build
+   ```
+
+4. Restart the application:
+
+   ```bash
+   npm run start
+   ```
+
+5. Go to http://localhost:3000 and verify the latest changes. Your settings are preserved automatically.
+
+---
